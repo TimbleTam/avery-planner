@@ -1,0 +1,53 @@
+:root {
+  --pink-50: #fff0f3;
+  --pink-100: #ffe1e8;
+  --pink-200: #ffc2d1;
+  --pink-400: #ff8fa3;
+  --pink-500: #ff6b81;
+  --pink-600: #f43f5e;
+  --pink-700: #d92d4c;
+  --ink: #2b1d24;
+  --ink-soft: #6b5a63;
+  --paper: #fffafb;
+  --line: #ffd6e0;
+
+  --tier-s: #ff6b81;
+  --tier-a: #ff9770;
+  --tier-b: #ffca70;
+  --tier-c: #9ee493;
+  --tier-d: #8ecae6;
+
+  color-scheme: light;
+  font-family: 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(180deg, var(--pink-50), #fff);
+  color: var(--ink);
+  min-height: 100%;
+  overscroll-behavior-y: none;
+}
+
+#app {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
