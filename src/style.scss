@@ -1,24 +1,24 @@
 :root {
-  --pink-50: #fff0f3;
-  --pink-100: #ffe1e8;
-  --pink-200: #ffc2d1;
-  --pink-400: #ff8fa3;
-  --pink-500: #ff6b81;
-  --pink-600: #f43f5e;
-  --pink-700: #d92d4c;
-  --ink: #2b1d24;
-  --ink-soft: #6b5a63;
-  --paper: #fffafb;
-  --line: #ffd6e0;
+  --orange-50: #fff7ed;
+  --orange-100: #ffedd5;
+  --orange-200: #fed7ac;
+  --orange-300: #fb923c;
+  --orange-400: #f97316;
+  --orange-500: #ea580c;
+  --orange-600: #c2410c;
+  --ink: #1e1b4b;
+  --ink-soft: #7c779d;
+  --paper: #fbfafb;
+  --line: #fcd34a;
 
-  --tier-s: #ff6b81;
-  --tier-a: #ff9770;
-  --tier-b: #ffca70;
-  --tier-c: #9ee493;
-  --tier-d: #8ecae6;
+  --tier-s: #f97316;
+  --tier-a: #ea580c;
+  --tier-b: #fb923c;
+  --tier-c: #d8b4fe;
+  --tier-d: #94a3b8;
 
-  color-scheme: light;
-  font-family: 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+  font-family: 'Pixelify Sans', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -30,7 +30,7 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: linear-gradient(180deg, var(--pink-50), #fff);
+  background: linear-gradient(180deg, #2f3645, var(--orange-600));
   color: var(--ink);
   min-height: 100%;
   overscroll-behavior-y: none;
@@ -50,4 +50,141 @@ textarea {
 ::-webkit-scrollbar {
   width: 0;
   height: 0;
+}
+
+.shell {
+  background-color: var(--orange-100) !important;
+}
+
+@keyframes intro-text-appear {
+  from {
+    scale: 0;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes shell-disappear {
+  from {
+    translate: 0% 0%;
+  }
+  to {
+    translate: 0% -100%;
+  }
+}
+
+@keyframes corner-tilt {
+  0% {
+    rotate: 30deg;
+  }
+  49.999% {
+    rotate: 30deg;
+  }
+  50% {
+    rotate: -30deg;
+  }
+  99.999% {
+    rotate: -30deg;
+  }
+  100% {
+    rotate: 30deg;
+  }
+}
+
+@keyframes swing-in-top-fwd {
+  0% {
+    -webkit-transform: rotateX(-100deg);
+    transform: rotateX(-100deg);
+    -webkit-transform-origin: top;
+    transform-origin: top;
+    opacity: 0;
+  }
+  100% {
+    -webkit-transform: rotateX(0deg);
+    transform: rotateX(0deg);
+    -webkit-transform-origin: top;
+    transform-origin: top;
+    opacity: 1;
+  }
+}
+
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  // Splash sits above the fixed .tabbar (z-index 10) while it is on screen.
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  animation: shell-disappear 1.5s ease-in forwards;
+  animation-delay: 5s;
+  overflow: hidden;
+
+  .bar-inner {
+    h1 {
+      opacity: 0;
+      animation: swing-in-top-fwd 0.2s ease-in forwards;
+    }
+    p {
+      scale: 0;
+      animation: intro-text-appear 0.2s ease-in forwards;
+    }
+  }
+
+  // Four corner images. `rotate` (standalone property) carries the tilt so it
+  // composes with the `transform: rotateX()` that swing-in-top-fwd drives,
+  // instead of clobbering it. Delay list maps 1:1 to the animation list:
+  // first value = swing-in, second = tilt (starts as its swing-in lands).
+  .corner-art {
+    position: absolute;
+    width: 100vw;
+    max-width: 20vw;
+    height: auto;
+    opacity: 0;
+    pointer-events: none;
+    animation:
+      swing-in-top-fwd 0.5s ease-out forwards,
+      corner-tilt 1s ease-in-out infinite alternate;
+  }
+
+  .corner-art--tl {
+    top: 15%;
+    left: 15%;
+    translate: -50% -50%;
+    animation-delay: 1.5s, 2s;
+  }
+
+  .corner-art--tr {
+    top: 15%;
+    right: 15%;
+    translate: 50% -50%;
+    animation-delay: 1.75s, 2.25s;
+  }
+
+  .corner-art--bl {
+    bottom: 15%;
+    left: 15%;
+    translate: -50% 50%;
+    animation-delay: 2s, 2.5s;
+  }
+
+  .corner-art--br {
+    bottom: 15%;
+    right: 15%;
+    translate: 50% 50%;
+    animation-delay: 2.25s, 2.75s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .corner-art {
+      animation: swing-in-top-fwd 0.5s ease-out forwards;
+      rotate: 0deg;
+    }
+  }
 }

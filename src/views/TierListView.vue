@@ -43,16 +43,16 @@ const captureRef = ref(null)
 const exporting = ref(false)
 const shareStatus = ref('')
 
-async function shareImage() {
-  if (!captureRef.value || exporting.value) return
-  exporting.value = true
-  shareStatus.value = ''
-  await nextTick()
-  try {
-    const dataUrl = await toPng(captureRef.value, {
-      pixelRatio: 2,
-      backgroundColor: '#fffafb',
-    })
+  async function shareImage() {
+    if (!captureRef.value || exporting.value) return
+    exporting.value = true
+    shareStatus.value = ''
+    await nextTick()
+    try {
+      const dataUrl = await toPng(captureRef.value, {
+        pixelRatio: 2,
+        backgroundColor: '#1e071e',
+      })
 
     if (navigator.share && navigator.canShare) {
       const blob = await (await fetch(dataUrl)).blob()
@@ -61,7 +61,7 @@ async function shareImage() {
         await navigator.share({
           files: [file],
           title: 'Our Second Date Tier List',
-          text: 'Here is how I ranked our date ideas 💗',
+          text: 'Here is how I ranked our date ideas',
         })
         shareStatus.value = 'Shared!'
         return
@@ -96,7 +96,7 @@ async function shareImage() {
 
     <template v-else>
       <div ref="captureRef" class="capture">
-        <p class="capture-title">Avery's Second Date Tier List 💗</p>
+        <p class="capture-title">Avery's Second Date Tier List</p>
         <div v-for="tier in TIERS" :key="tier" class="tier-row" :style="{ '--tier-color': TIER_META[tier].color }">
           <div class="tier-label">
             <span class="tier-letter">{{ TIER_META[tier].label }}</span>
@@ -111,7 +111,10 @@ async function shareImage() {
             ghost-class="ghost-card"
           >
             <template #item="{ element }">
-              <div class="idea-chip">{{ element.name }}</div>
+              <div class="idea-chip">
+                <span>{{ element.name }}</span>
+                <span class="chip-days">{{ daysLabel(element.days) }}</span>
+              </div>
             </template>
           </draggable>
         </div>
@@ -136,7 +139,7 @@ async function shareImage() {
           </template>
         </draggable>
         <p v-if="pool.unranked.length === 0" class="empty small">
-          Every idea has been ranked 🎉
+          Every idea has been ranked
         </p>
       </div>
     </template>
@@ -154,13 +157,13 @@ async function shareImage() {
   border: none;
   border-radius: 12px;
   padding: 14px;
-  background: var(--pink-600);
+  background: var(--orange-600);
   color: white;
   font-weight: 800;
   font-size: 0.95rem;
 
   &:disabled {
-    background: var(--pink-200);
+    background: var(--orange-300);
   }
 }
 
@@ -196,7 +199,7 @@ async function shareImage() {
     text-align: center;
     font-weight: 800;
     font-size: 0.95rem;
-    color: var(--pink-700);
+    color: var(--orange-600);
   }
 
   .tier-row {
@@ -269,8 +272,14 @@ async function shareImage() {
 }
 
 .idea-chip {
-  background: var(--pink-100);
-  border: 1px solid var(--pink-200);
+  // Name over days, in both the tier rows and the unranked pool, so the
+  // exported PNG carries the same info as the on-screen card.
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  background: var(--orange-100);
+  border: 1px solid var(--orange-300);
   color: var(--ink);
   font-size: 0.78rem;
   font-weight: 700;
@@ -279,22 +288,26 @@ async function shareImage() {
   cursor: grab;
   touch-action: none;
 
+  .chip-days {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--orange-600);
+  }
+
   @media (min-width: 640px) {
     font-size: 0.85rem;
     padding: 10px 14px;
+
+    .chip-days {
+      font-size: 0.72rem;
+    }
   }
 
   &.unranked-chip {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
     background: white;
     border: 1.5px solid var(--line);
 
     .chip-days {
-      font-size: 0.68rem;
-      font-weight: 600;
       color: var(--ink-soft);
     }
   }

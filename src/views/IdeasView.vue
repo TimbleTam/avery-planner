@@ -1,95 +1,109 @@
 <script setup>
-import { computed, ref } from 'vue'
-import { DAYS, useDateIdeas } from '../composables/useDateIdeas'
+import {computed, ref} from "vue";
+import {DAYS, useDateIdeas} from "../composables/useDateIdeas";
 
-const { ideas, addIdea, removeIdea, daysLabel } = useDateIdeas()
+const {ideas, addIdea, removeIdea, daysLabel} = useDateIdeas();
 
-const name = ref('')
-const selectedDays = ref([])
+const name = ref("");
+const selectedDays = ref([]);
 
 const sortedIdeas = computed(() =>
-  [...ideas.value].sort((a, b) => Number(a.isPreset) - Number(b.isPreset)),
-)
+    [...ideas.value].sort((a, b) => Number(a.isPreset) - Number(b.isPreset)),
+);
 
 function toggleDay(day) {
-  const idx = selectedDays.value.indexOf(day)
-  if (idx === -1) selectedDays.value.push(day)
-  else selectedDays.value.splice(idx, 1)
+  const idx = selectedDays.value.indexOf(day);
+  if (idx === -1) selectedDays.value.push(day);
+  else selectedDays.value.splice(idx, 1);
 }
 
 function setQuickDays(preset) {
-  if (preset === 'weekday') selectedDays.value = DAYS.slice(0, 5)
-  else if (preset === 'weekend') selectedDays.value = DAYS.slice(5)
-  else selectedDays.value = [...DAYS]
+  if (preset === "weekday") selectedDays.value = DAYS.slice(0, 5);
+  else if (preset === "weekend") selectedDays.value = DAYS.slice(5);
+  else selectedDays.value = [...DAYS];
 }
 
-const canSubmit = computed(() => name.value.trim().length > 0 && selectedDays.value.length > 0)
+const canSubmit = computed(
+    () => name.value.trim().length > 0 && selectedDays.value.length > 0,
+);
 
 function submit() {
-  if (!canSubmit.value) return
-  addIdea({ name: name.value, days: selectedDays.value })
-  name.value = ''
-  selectedDays.value = []
+  if (!canSubmit.value) return;
+  addIdea({name: name.value, days: selectedDays.value});
+  name.value = "";
+  selectedDays.value = [];
 }
 
 function handleRemove(idea) {
-  const label = idea.isPreset ? 'this suggested idea' : idea.name
-  if (confirm(`Remove ${label}?`)) removeIdea(idea.id)
+  const label = idea.isPreset ? "this suggested idea" : idea.name;
+  if (confirm(`Remove ${label}?`)) removeIdea(idea.id);
 }
 </script>
 
 <template>
   <div class="ideas">
     <form class="card form" @submit.prevent="submit">
-      <h2>Add a date idea</h2>
+      <h2>Add an idea</h2>
 
       <label class="field">
-        <span>What's the idea?</span>
         <input
-          v-model="name"
-          type="text"
-          placeholder="e.g. Rooftop cocktails"
-          maxlength="60"
+            v-model="name"
+            type="text"
+            placeholder="e.g. Rooftop cocktails"
+            maxlength="60"
         />
       </label>
 
       <div class="field">
-        <span>Which days could it happen?</span>
+        <span>Days it can work on</span>
         <div class="quick-days">
-          <button type="button" @click="setQuickDays('weekday')">Weekdays</button>
-          <button type="button" @click="setQuickDays('weekend')">Weekend</button>
+          <button type="button" @click="setQuickDays('weekday')">
+            Weekdays
+          </button>
+          <button type="button" @click="setQuickDays('weekend')">
+            Weekend
+          </button>
           <button type="button" @click="setQuickDays('any')">Any day</button>
         </div>
         <div class="day-chips">
           <button
-            v-for="day in DAYS"
-            :key="day"
-            type="button"
-            class="chip"
-            :class="{ selected: selectedDays.includes(day) }"
-            @click="toggleDay(day)"
+              v-for="day in DAYS"
+              :key="day"
+              type="button"
+              class="chip"
+              :class="{ selected: selectedDays.includes(day) }"
+              @click="toggleDay(day)"
           >
             {{ day }}
           </button>
         </div>
       </div>
 
-      <button class="submit" type="submit" :disabled="!canSubmit">Add idea 💗</button>
+      <button class="submit" type="submit" :disabled="!canSubmit">
+        Add idea 🐛
+      </button>
     </form>
 
     <section class="list">
-      <h2>Your date ideas</h2>
-      <p v-if="sortedIdeas.length === 0" class="empty">No ideas yet — add the first one above!</p>
+      <h2>Date ideas</h2>
+      <p v-if="sortedIdeas.length === 0" class="empty">
+        No ideas yet — add the first one above!
+      </p>
 
       <div v-for="idea in sortedIdeas" :key="idea.id" class="card idea-card">
         <div class="idea-main">
           <p class="idea-name">
             {{ idea.name }}
-            <span v-if="idea.isPreset" class="badge">Suggested</span>
+            <span v-if="idea.isPreset" class="badge">Liam's Idea</span>
           </p>
           <p class="idea-days">📅 {{ daysLabel(idea.days) }}</p>
         </div>
-        <button class="remove" type="button" aria-label="Remove idea" @click="handleRemove(idea)">
+        <button
+            class="remove"
+            type="button"
+            aria-label="Remove idea"
+            @click="handleRemove(idea)"
+        >
           ✕
         </button>
       </div>
@@ -145,11 +159,11 @@ h2 {
     padding: 12px 14px;
     font-size: 1rem;
     color: var(--ink);
-    background: var(--pink-50);
+    background: var(--orange-50);
 
     &:focus {
       outline: none;
-      border-color: var(--pink-500);
+      border-color: var(--orange-500);
     }
   }
 }
@@ -166,7 +180,7 @@ h2 {
     padding: 8px 4px;
     font-size: 0.72rem;
     font-weight: 700;
-    color: var(--pink-600);
+    color: var(--orange-600);
   }
 }
 
@@ -185,8 +199,8 @@ h2 {
     color: var(--ink-soft);
 
     &.selected {
-      background: var(--pink-500);
-      border-color: var(--pink-500);
+      background: var(--orange-500);
+      border-color: var(--orange-500);
       color: white;
     }
   }
@@ -196,13 +210,13 @@ h2 {
   border: none;
   border-radius: 12px;
   padding: 14px;
-  background: var(--pink-600);
+  background: var(--orange-600);
   color: white;
   font-size: 1rem;
   font-weight: 800;
 
   &:disabled {
-    background: var(--pink-200);
+    background: var(--orange-200);
   }
 }
 
@@ -248,19 +262,13 @@ h2 {
     .badge {
       font-size: 0.6rem;
       font-weight: 700;
-      color: var(--pink-600);
-      background: var(--pink-100);
+      color: var(--orange-600);
+      background: var(--orange-100);
       padding: 2px 6px;
       border-radius: 6px;
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
-  }
-
-  .idea-days {
-    margin: 4px 0 0;
-    font-size: 0.8rem;
-    color: var(--ink-soft);
   }
 
   .remove {
@@ -269,10 +277,32 @@ h2 {
     height: 32px;
     border-radius: 50%;
     border: none;
-    background: var(--pink-50);
-    color: var(--pink-600);
+    background: var(--orange-100);
+    color: var(--orange-600);
     font-weight: 800;
     font-size: 0.9rem;
+
+    &:hover {
+      background: var(--orange-200);
+      color: var(--ink);
+    }
+  }
+}
+
+.remove {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: var(--orange-50);
+  color: var(--orange-600);
+  font-weight: 800;
+  font-size: 0.9rem;
+
+  &:hover {
+    background: var(--orange-200);
+    color: var(--ink);
   }
 }
 </style>
